@@ -10,7 +10,7 @@
 version: 2.1
 setup: true
 orbs:
-  continuation: circleci/continuation@2.0.1
+  continuation: circleci/continuation@2.0.2
 
 jobs:
   setup:
