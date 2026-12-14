@@ -63,5 +63,20 @@
       ],
       enabled: false,
     },
+    {
+      // The generated setup config also bakes in the circleci/continuation orb
+      // version. Scoped to the circleci manager so devctl's own pin, which a
+      // regex manager bumps from the same datasource, stays enabled.
+      matchManagers: [
+        'circleci',
+      ],
+      matchDatasources: [
+        'orb',
+      ],
+      matchPackageNames: [
+        'circleci/continuation',
+      ],
+      enabled: false,
+    },
   ],
 }
