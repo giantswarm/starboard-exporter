@@ -24,9 +24,7 @@
   // Our automation commits onto Renovate branches. The giantswarm-release
   // GitHub App pushes what the generated workflows produce
   // (zz_generated.helm-docs-regen.yaml, the update-chart and
-  // sync-from-upstream flows); taylorbot <dev@giantswarm.io> did so before
-  // it and still does in repositories whose workflows are not regenerated
-  // yet. giantswarm-marge[bot] writes the bot PR's
+  // sync-from-upstream flows). giantswarm-marge[bot] writes the bot PR's
   // changelog entry during the sweep, in the repositories that still cut a
   // release from CHANGELOG.md. Renovate treats a branch whose last commit is
   // by anyone else as edited by a human: it stops rebasing it and, on
@@ -35,7 +33,6 @@
   // the author email, so these are the bare addresses.
   gitIgnoredAuthors: [
     '342014845+giantswarm-release[bot]@users.noreply.github.com',
-    'dev@giantswarm.io',
     '329428426+giantswarm-marge[bot]@users.noreply.github.com',
   ],
   packageRules: [
@@ -60,6 +57,21 @@
       ],
       matchPackageNames: [
         'giantswarm/architect',
+      ],
+      enabled: false,
+    },
+    {
+      // The generated setup config also bakes in the circleci/continuation orb
+      // version. Scoped to the circleci manager so devctl's own pin, which a
+      // regex manager bumps from the same datasource, stays enabled.
+      matchManagers: [
+        'circleci',
+      ],
+      matchDatasources: [
+        'orb',
+      ],
+      matchPackageNames: [
+        'circleci/continuation',
       ],
       enabled: false,
     },
