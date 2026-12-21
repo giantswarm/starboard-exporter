@@ -2,7 +2,7 @@
 #
 #    devctl
 #
-#    https://github.com/giantswarm/devctl/blob/18dd9b0d1c8c275c87f7b22511565f66d94b921a/pkg/gen/input/precommit/internal/file/pre-commit-action.yaml.template
+#    https://github.com/giantswarm/devctl/blob/aaad9b704f02c1f1011f72ee280562330b138631/pkg/gen/input/precommit/internal/file/pre-commit-action.yaml.template
 #
 name: pre-commit
 
@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  HELM_DOCS_VERSION: "1.14.2"
+  HELM_DOCS_VERSION: "1.15.1"
 
 jobs:
   pre-commit:
@@ -43,7 +43,7 @@ jobs:
           tarball_binary_path: "helm-docs"
           smoke_test: "${binary} --version"
       - name: Set up Go environment
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
           cache: false
@@ -62,12 +62,12 @@ jobs:
             pre-commit-go-${{ runner.os }}-
       - name: Install goimports
         run: |
-          go install golang.org/x/tools/cmd/goimports@v0.52.0
+          go install golang.org/x/tools/cmd/goimports@v0.54.0
       - name: Install golangci-lint
         uses: giantswarm/install-binary-action@5bef88f65012037dd836117c8d344b21bb559854 # v4.1.0
         with:
           binary: golangci-lint
-          version: "2.15.0"
+          version: "2.16.0"
           download_url: "https://github.com/golangci/golangci-lint/releases/download/v${version}/${binary}-${version}-linux-amd64.tar.gz"
       - name: Install pre-commit
         run: python -m pip install pre-commit

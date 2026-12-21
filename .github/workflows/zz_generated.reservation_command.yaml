@@ -2,7 +2,7 @@
 #
 #    devctl
 #
-#    https://github.com/giantswarm/devctl/blob/f35703f9bc9bd432bf4703f6e7115facadecb11c/pkg/gen/input/workflows/internal/file/reservation_command.yaml.template
+#    https://github.com/giantswarm/devctl/blob/c977798756bef9a735d31630cdfdde0352e7bf55/pkg/gen/input/workflows/internal/file/reservation_command.yaml.template
 #
 
 name: Reservation command
@@ -41,7 +41,7 @@ jobs:
     steps:
       - name: Mint the dispatch token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.MC_RESERVATIONS_DISPATCH_CLIENT_ID }}
           private-key: ${{ secrets.MC_RESERVATIONS_DISPATCH_APP_KEY }}
