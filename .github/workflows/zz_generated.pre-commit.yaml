@@ -2,7 +2,7 @@
 #
 #    devctl
 #
-#    https://github.com/giantswarm/devctl/blob/aaad9b704f02c1f1011f72ee280562330b138631/pkg/gen/input/precommit/internal/file/pre-commit-action.yaml.template
+#    https://github.com/giantswarm/devctl/blob/7896f5b5993e6d94cca3c3d73a4d14f95021630a/pkg/gen/input/precommit/internal/file/pre-commit-action.yaml.template
 #
 name: pre-commit
 
@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  HELM_DOCS_VERSION: "1.15.1"
+  HELM_DOCS_VERSION: "1.16.1"
 
 jobs:
   pre-commit:
